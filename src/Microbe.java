@@ -1,5 +1,20 @@
 public class Microbe {
+        public boolean setName(String name) {
+        if (name == null || name.isBlank()) {
+            return false;
+        }
+        this.name = name;
+        return true;
+    }
+
     private String name;
+        public boolean setSize(double size) {
+        if (size >= 0.5 && size <= 10.0) {
+            this.size = size;
+            return true;
+        }
+        return false;
+    }
     private final String species;
     private int energy;
     private double size;
