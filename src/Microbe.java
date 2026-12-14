@@ -1,4 +1,52 @@
 public class Microbe {
+    @Override
+    public String toString() {
+        String status = alive ? "alive" : "dead";
+        return name + " | " + species + " | gen " + generation
+                + " | energy " + energy + " | size " + size + " | " + status;
+    }
+    public Microbe divide() {
+        if (!canDivide()) {
+            return null;
+        }
+
+        energy = energy / 2;
+        int nextGeneration = generation + 1;
+        String daughterName = name + "-g" + nextGeneration;
+        Microbe daughter = new Microbe(daughterName, species, energy, size);
+        daughter.generation = nextGeneration;
+        return daughter;
+    }
+    public boolean canDivide() {
+        return alive && energy >= 80;
+    }
+    public void live() {
+        if (!alive) {
+            return;
+        }
+
+        energy -= metabolism();
+        if (energy <= 0) {
+            energy = 0;
+            alive = false;
+        }
+    }
+    public int metabolism() {
+        return (int) Math.ceil(size * 3);
+    }
+    public boolean eat(int food) {
+        if (!alive || food <= 0) {
+            return false;
+        }
+
+        int remaining = 100 - energy;
+        if (food >= remaining) {
+            energy = 100;
+        } else {
+            energy += food;
+        }
+        return true;
+    }
         public boolean setName(String name) {
         if (name == null || name.isBlank()) {
             return false;
