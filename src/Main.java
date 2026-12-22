@@ -7,7 +7,8 @@ public class Main {
         dish.add(new Microbe("Tiny", "E.coli", 45, 0.5));
         dish.add(new Microbe("Luna", "Yeast", 55, 1.0));
         dish.add(new Microbe("Flash", "Yeast", 4, 2.0));
-
+        dish.add(new Microbe("X", "Y", 500, 1.0));
+        
         Microbe invalid = new Microbe("", "E.coli", 500, -3.0);
         System.out.println("Invalid input -> " + invalid);
 
